@@ -1,0 +1,9 @@
+:root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #141115; color: #f4f0f1; }
+body { max-width: 75rem; margin: auto; padding: 1rem; }
+h1 strong, h2 { color: #ff656f; }
+main { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+section { border: 1px solid #57363e; background: #201921; padding: 1rem; border-radius: .6rem; }
+input, textarea, button { font: inherit; padding: .55rem; }
+textarea { box-sizing: border-box; display: block; width: 100%; min-height: 18rem; margin: .6rem 0; font-family: monospace; }
+button { background: #a62b3a; color: white; border: 1px solid #ee6979; border-radius: .3rem; }
+button:disabled { opacity: .55; }
