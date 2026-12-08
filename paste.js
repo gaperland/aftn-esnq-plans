@@ -17,7 +17,7 @@ const tokenInput = document.getElementById("token");
 tokenInput.value = "";
 addEventListener("pagehide", () => { tokenInput.value = ""; });
 
-for (const key of ["es", "nq"]) {
+for (const key of ["es", "nq", "gc"]) {
   const symbol = key.toUpperCase();
   const plan = document.getElementById(key + "-plan");
   const time = document.getElementById(key + "-time");

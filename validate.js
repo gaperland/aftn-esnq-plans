@@ -1,5 +1,5 @@
 (() => {
-  const supported = (symbol) => symbol === "ES" || symbol === "NQ";
+  const supported = (symbol) => symbol === "ES" || symbol === "NQ" || symbol === "GC";
   const normalize = (raw) => raw.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   const eastern = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", timeZoneName: "shortOffset" });
 
@@ -54,10 +54,11 @@
   }
 
 
-  function expiryCutoff(date) {
+  function expiryCutoff(date, symbol) {
     const day = new Date(date + "T12:00:00Z");
     if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date) || date.startsWith("0000") ||
         !Number.isFinite(+day) || day.toISOString().slice(0, 10) !== date) throw new Error("Invalid option expiry date.");
+    if (symbol === "GC") return Date.parse(`${date}T17:30:00Z`);
     const quarterly = (day.getUTCMonth() + 1) % 3 === 0 && day.getUTCDay() === 5 &&
       day.getUTCDate() >= 15 && day.getUTCDate() <= 21;
     const offset = eastern.formatToParts(day).find((part) => part.type === "timeZoneName").value;
@@ -74,7 +75,8 @@
 
   function checkChain(text, symbol, now) {
     const lines = text.split("\n").map((line) => line.trim());
-    if (!lines.some((line) => /^OPT_CHAIN:/i.test(line))) return;
+    const hasChainFields = symbol === "GC" ? /^OPT_(EXP|CONTRACT|CHAIN):/i : /^OPT_CHAIN:/i;
+    if (!lines.some((line) => hasChainFields.test(line))) return;
     let expiry, hasContract, hasRows;
     const contracts = new Map();
     const strikes = new Set();
@@ -87,7 +89,7 @@
       switch (key.toUpperCase()) {
         case "OPT_EXP":
           expiry = data.trim();
-          if (expiryCutoff(expiry) <= now) throw new Error(`Option expiry ${expiry} has passed.`);
+          if (expiryCutoff(expiry, symbol) <= now) throw new Error(`Option expiry ${expiry} has passed.`);
           hasContract = hasRows = false;
           break;
         case "OPT_CONTRACT": {
@@ -113,6 +115,9 @@
             }
             if ([callIV, putIV].some((iv) => iv !== null && (!Number.isFinite(iv) || iv <= 0))) {
               throw new Error("Option IV must be a finite positive percentage.");
+            }
+            if (symbol === "GC" && [callIV, putIV].some((iv) => iv !== null && (iv < 5 || iv > 200))) {
+              throw new Error("GC option IV must be between 5% and 200%.");
             }
             const id = `${expiry}/${strike}`;
             if (strikes.has(id)) throw new Error("Duplicate option strike in expiry.");

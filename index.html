@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
-  <title>AX | ES/NQ Plan Paste</title>
+  <title>AX | ES/NQ/GC Plan Paste</title>
   <link rel="stylesheet" href="style.css">
-  <script src="validate.js" defer></script>
-  <script src="paste.js" defer></script>
+  <script src="validate.js?v=2" defer></script>
+  <script src="paste.js?v=2" defer></script>
 </head>
 <body>
-  <h1><strong>AX</strong> ES/NQ Plan Paste</h1>
+  <h1><strong>AX</strong> ES/NQ/GC Plan Paste</h1>
   <p>Paste a complete AXPlan block into the matching box. Saved plans and their public Git history are visible to everyone.</p>
   <label for="token">GitHub token (only needed to save)</label>
   <input id="token" type="password" autocomplete="off" spellcheck="false">
@@ -28,6 +28,13 @@
       <textarea id="nq-plan" spellcheck="false"></textarea>
       <button id="nq-save" type="button" disabled>Save NQ</button>
       <p id="nq-status" role="status"></p>
+    </section>
+    <section>
+      <h2><label for="gc-plan">GC plan</label></h2>
+      <p id="gc-time">Loading…</p>
+      <textarea id="gc-plan" spellcheck="false"></textarea>
+      <button id="gc-save" type="button" disabled>Save GC</button>
+      <p id="gc-status" role="status"></p>
     </section>
   </main>
 </body>
