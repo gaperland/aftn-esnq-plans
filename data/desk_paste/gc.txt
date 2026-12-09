@@ -1,7 +1,7 @@
 ===PINE_LEVELS===
 SYMBOL:GC
 DATE:2026-12-09
-TIME:07:44:29 HKT
+TIME:08:43:36 HKT
 BIAS:neutral
 PLAN_C:RANGE|low:3772.2|high:3782.2|note:stub_draw_only; 07:44:29 HKT TradingView capture; GC1! delayed quote 3777.2 at 07:34 HKT; illustrative 10-point range centred on that quote; CHAIN band 3725-3825; front two Dec9 and Dec10 plus Dec28 OG monthly, all GCG2027
 Chain_Call:3800,3750,3820
